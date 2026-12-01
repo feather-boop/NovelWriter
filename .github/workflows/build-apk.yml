@@ -15,12 +15,8 @@ jobs:
       - run: npm install
       - run: node prep.js
       - run: npx cap add android
-      - name: App icon (optional)
-        continue-on-error: true
-        run: |
-          mkdir -p assets
-          convert icon.png -resize 1024x1024 assets/icon-only.png
-          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0e1730' --iconBackgroundColorDark '#0e1730'
+      - name: Install custom icons
+        run: cp -r icons/res/. android/app/src/main/res/
       - run: npx cap sync android
       - name: Keyboard resizing
         run: |
